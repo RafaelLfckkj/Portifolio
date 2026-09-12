@@ -17,7 +17,7 @@ Sou estudante de Ciência da Computação (2º/8 semestres) na UNASP, técnico e
 
 ## 🖼️ Preview
 
-![Preview do Portfólio](./public/ProjetoPortifolioPrint.png)
+![Preview do Portfólio](./public/Projetos/ProjetoPortifolioPrint.png)
 
 ## ✨ Funcionalidades
 
