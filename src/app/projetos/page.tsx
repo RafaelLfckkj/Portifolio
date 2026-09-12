@@ -78,9 +78,9 @@ export default function Projetos() {
             habilidades={["Next.js", "TailwindCSS", "TypeScript", "Front-End"]}
             repositorio="https://github.com/RafaelLfckkj/Portifolio"
             visualizar="https://rafaellfcportifolio.vercel.app"
-            imagem="/ProjetoPortifolioPrint.png"
+            imagem="/Projetos/ProjetoPortifolioPrint.png" 
             categoriaFiltro="Front-End"
-            filtroAtivo={categoria}
+            filtroAtivo={categoria}   
             buscaAtiva={busca}
           />
           <CardProjeto
@@ -94,7 +94,7 @@ export default function Projetos() {
               "Mobile",
             ]}
             repositorio="https://github.com/RafaelLfckkj/MemoryBotApp"
-            imagem="/MemoryBotAppPrint.png"
+            imagem="/Projetos/MemoryBotAppPrint.png"
             categoriaFiltro="Mobile"
             filtroAtivo={categoria}
             buscaAtiva={busca}
@@ -104,7 +104,7 @@ export default function Projetos() {
             texto="CRUD de agendamentos feito em Java com Spring Boot."
             habilidades={["Java", "Spring Boot", "API REST", "Back-end"]}
             repositorio="https://github.com/RafaelLfckkj/CRUD"
-            imagem="/AgendadorHorarioPrint.png"
+            imagem="/Projetos/AgendadorHorarioPrint.png"
             categoriaFiltro="Back-End"
             filtroAtivo={categoria}
             buscaAtiva={busca}
@@ -115,7 +115,7 @@ export default function Projetos() {
             habilidades={["Angular", "TailwindCSS", "TypeScript", "Front-End"]}
             repositorio="https://github.com/RafaelLfckkj/GeradorDeCertificados"
             visualizar="https://gerador-de-certificados-blush.vercel.app"
-            imagem="/GeradorCertificados.png"
+            imagem="/Projetos/GeradorCertificados.png"
             categoriaFiltro="Front-End"
             filtroAtivo={categoria}
             buscaAtiva={busca}
@@ -132,7 +132,7 @@ export default function Projetos() {
               "Full-Stack",
             ]}
             repositorio="https://github.com/RafaelLfckkj/CasaDoHamburguer"
-            imagem="/CasaDeHambuguerPrint.png"
+            imagem="/Projetos/CasaDeHambuguerPrint.png"
             categoriaFiltro="Full-Stack"
             filtroAtivo={categoria}
             buscaAtiva={busca}
@@ -142,7 +142,7 @@ export default function Projetos() {
             texto="Gerador de QrCode e armazenado no AWS em png."
             habilidades={["Java", "Spring Boot", "Docker", "AWS", "Back-End"]}
             repositorio="https://github.com/RafaelLfckkj/QrCodeGenerator"
-            imagem="/GeradorQrCodePrint.png"
+            imagem="/Projetos/GeradorQrCodePrint.png"
             categoriaFiltro="Back-End"
             filtroAtivo={categoria}
             buscaAtiva={busca}
@@ -153,7 +153,7 @@ export default function Projetos() {
             habilidades={["React.js", "TailwindCSS", "JavaScript", "Front-End"]}
             repositorio="https://github.com/RafaelLfckkj/HambugeriaCardapio"
             visualizar="https://hambugeria-cardapio.vercel.app"
-            imagem="/DevBurguerPrint.png"
+            imagem="/Projetos/DevBurguerPrint.png"
             categoriaFiltro="Front-End"
             filtroAtivo={categoria}
             buscaAtiva={busca}
@@ -164,7 +164,7 @@ export default function Projetos() {
             habilidades={["Next.js", "TailwindCSS", "TypeScript", "PostgreSQL", "Prisma", "Full-Stack"]}
             repositorio="https://github.com/RafaelLfckkj/ListaDeTarefas"
             visualizar="https://lista-de-tarefas-eosin-one.vercel.app"
-            imagem="/ListaTarefaPrint.png"
+            imagem="/Projetos/ListaTarefaPrint.png"
             categoriaFiltro="Full-Stack"
             filtroAtivo={categoria}
             buscaAtiva={busca}
