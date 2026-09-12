@@ -59,9 +59,10 @@ export default function Sobre() {
             Tenho 18 anos, sou estudante de Ciência da Computação{" "}
             <span className="text-principal">(2/8)</span> e formado em TI pelo{" "}
             <span className="text-principal">UNASP</span>. Estou me
-            especializando em Java, Next.js e TypeScript, com o objetivo de
-            atuar como desenvolvedor{" "}
-              <span className="text-principal">Backend ou Full-Stack. </span>
+            especializando em Java, Spring Boot, Next.js, TypeScript e SQL, com o objetivo de
+            atuar como desenvolvedor {" "}
+              <span className="text-principal">Full-Stack </span>
+              com interesse crescente em Cloud Computing.
             <br />
             <br />
             <span className="text-principal">Sou apaixonado</span> por

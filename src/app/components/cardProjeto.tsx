@@ -47,8 +47,8 @@ export default function CardProjeto({
           <span
             key={index}
             className="
-              bg-[#7ED8BF]
-              text-[#1D2A39]
+              bg-principal
+              text-secondary
               
               py-1
               rounded-sm
