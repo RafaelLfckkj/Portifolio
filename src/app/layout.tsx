@@ -50,15 +50,15 @@ export default function RootLayout({
           <ParticlesBackground />
         </div>
 
-        <main style={{ position: "relative", zIndex: 1 }}>
+        <main className="relative z-10 flex-1">
           <Sidebar />
           <AosInit />
           {children}
         </main>
 
-        <footer style={{ position: "relative", zIndex: 1 }}>
+        <div className="relative z-10">
           <Footer />
-        </footer>
+        </div>
       </body>
     </html>
   );
