@@ -20,7 +20,11 @@ import {
   faOpera,
   faPostgresql,
   faDocker,
+  faOpenai,
+  faClaude,
 } from "@fortawesome/free-brands-svg-icons";
+
+
 
 import { SiNextdotjs } from "react-icons/si";
 
@@ -31,6 +35,7 @@ import CardSkillEx from "../components/cardSkillEx";
 import { faDatabase, faTerminal } from "@fortawesome/free-solid-svg-icons";
 
 import CardCertificados from "../components/cardCertificados";
+import CardCarreira from "../components/cardCarreira";
 
 export default function Sobre() {
   return (
@@ -45,9 +50,9 @@ export default function Sobre() {
             Quem sou eu?
           </h1>
 
-          <h2 className="text-2xl leading-tight sm:mb-0 mb-5 sm:mx-0 mx-5">
+          <h2 className="text-2xl leading-tight sm:mb-0 mb-5 sm:mx-0 mx-5 font-semibold">
             Técnico em T.I
-            <span className="text-principal"> Bacharelado</span> em Ciencia da
+            <span className="text-principal"> Graduando</span> em Ciencia da
             Computação e{" "}
             <span className="text-principal"> Apaixonado por Tecnologia</span>
           </h2>
@@ -57,7 +62,7 @@ export default function Sobre() {
         <div>
           <p className="xl:w-125 sm:text-sm text-[10px] text-center leading-relaxed sm:text-justify lg:w-90 md:w-80 mx-5 sm:mx-0">
             Tenho 18 anos, sou estudante de Ciência da Computação{" "}
-            <span className="text-principal">(2/8)</span> e formado em TI pelo{" "}
+            <span className="text-principal">(3/8)</span> e formado em TI pelo{" "}
             <span className="text-principal">UNASP</span>. Estou me
             especializando em Java, Spring Boot, Next.js, TypeScript e SQL, com o objetivo de
             atuar como desenvolvedor {" "}
@@ -90,10 +95,7 @@ export default function Sobre() {
       <div className="mt-10 w-full flex flex-col items-center ">
         <h1 className="text-center text-3xl font-bold">Habilidades</h1>
 
-        <div
-          className="grid grid-cols-1 md:grid-cols-1 lg:grid-cols-3 gap-2 md:gap-5 lg:gap-4 xl:gap-6 mt-10 justify-items-center"
-          data-aos="fade-up"
-        >
+        <div className="mx-auto mt-10 grid w-fit max-w-full grid-cols-1 justify-items-center gap-5 px-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
           <CardSkillEx
             titulo="Front-End"
             habilidades={[
@@ -130,13 +132,16 @@ export default function Sobre() {
               { icone: faGoogleDrive, nome: "Google Drive" },
               { icone: faTerminal, nome: "Terminal" },
               { icone: faOpera, nome: "Opera" },
+              { icone: faOpenai, nome: "ChatGPT, Codex" },
+              { icone: faClaude, nome: "Claude" },
+              // { icone: faCopilot, nome: "Copilot" },
             
             ]}
           />
         </div>
 
-        <div className="mt-10 bg-[#061825] rounded-2xl w-[90%] sm:w-fit mx-auto p-6 lg:p-6 md:p-4 justify-center items-center flex flex-col">
-          <h1 className="text-center text-3xl font-bold text-principal mb-5">
+        <div className="mt-10 bg-[#061825] rounded-2xl w-[90%] sm:w-fit mx-auto p-6 lg:p-10 md:p-4 justify-center items-center flex flex-col border ">
+          <h1 className="text-center text-3xl font-bold text-white mb-5">
             Certificados
           </h1>
 
@@ -192,16 +197,44 @@ export default function Sobre() {
           </div>
         </div>
 
+        <section className="mt-20 w-[90%] max-w-5xl">
+          <h2 className="mb-10 text-center text-3xl font-bold text-white sm:text-4xl">
+            Carreira
+          </h2>
+
+          <div className="relative ml-5 space-y-4 border-l border-[#356273] pl-7 sm:ml-8 sm:pl-7" >
+            <CardCarreira
+              categoria="Acadêmica"
+              titulo="Ensino Médio + Técnico em Informática"
+              instituicao="UNASP — São Paulo"
+              periodo="01/2023 – 12/2025"
+              status="Concluído · TCC premiado"
+              concluido
+            />
+            <CardCarreira
+              categoria="Acadêmica"
+              titulo="Bacharelado em Ciência da Computação"
+              instituicao="UNASP — São Paulo"
+              periodo="01/2026 – 12/2029"
+              status="Cursando · 2º Semestre"
+              concluido
+            />
+            <CardCarreira
+              categoria="Experiência"
+              titulo="Experiência profissional"
+              instituicao="Em busca da primeira oportunidade"
+              status=""
+            />
+          </div>
+        </section>
+
         <div className="mt-25 w-full">
-          <h1 className="text-center font-bold text-4xl sm:text-5xl lg:text-6xl px-4">
-            Minhas <br />
-            <span className="text-principal">CONTRIBUIÇÕES</span>
+          <h1 className="text-center font-extrabold text-4xl sm:text-5xl lg:text-4xl px-4">
+            Minhas
+            <span className="text-principal"> Contribuições</span>
           </h1>
         </div>
-        <div
-          className="scale-35 sm:scale-80 lg:scale-90 xl:scale-100 w-fit"
-          data-aos="fade-down"
-        >
+        <div className="scale-35 w-fit sm:scale-80 lg:scale-90 xl:scale-100">
           <GitHubCalendar
             username="rafaellfckkj"
             colorScheme="light"

@@ -1,3 +1,13 @@
+import Image from "next/image";
+import Link from "next/link";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faGithub } from "@fortawesome/free-brands-svg-icons";
+import {
+  faArrowUpRightFromSquare,
+  faPlay,
+  faWandMagicSparkles,
+} from "@fortawesome/free-solid-svg-icons";
+
 interface CardProjetoProps {
   titulo: string;
   texto: string;
@@ -9,14 +19,6 @@ interface CardProjetoProps {
   filtroAtivo: string;
   buscaAtiva: string;
 }
-
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faGithub } from "@fortawesome/free-brands-svg-icons";
-import { faPlay } from "@fortawesome/free-solid-svg-icons";
-
-import Image from "next/image";
-
-import Link from "next/link";
 
 export default function CardProjeto({
   titulo,
@@ -33,63 +35,74 @@ export default function CardProjeto({
     filtroAtivo === "Todos" || filtroAtivo === categoriaFiltro;
   const combinaBusca = titulo.toLowerCase().includes(buscaAtiva.toLowerCase());
 
-  if (!combinaCategoria || !combinaBusca) {
-    return null;
-  }
+  if (!combinaCategoria || !combinaBusca) return null;
 
   return (
-    <div className="w-full max-w-90 p-6 min-h-120 rounded-3xl border border-white bg-[#222A3D] mx-auto" data-aos="fade-down">
-      <p className="text-center font-bold mb-3">{titulo}</p>
-      <p className="text-left mb-5">{texto}</p>
-
-      <div className="grid grid-cols-3 flex-wrap gap-2">
-        {habilidades.map((habilidade, index) => (
-          <span
-            key={index}
-            className="
-              bg-principal
-              text-secondary
-              
-              py-1
-              rounded-sm
-              text-sm
-              font-medium
-              text-center
-            "
-          >
-            {habilidade}
-          </span>
-        ))}
-      </div>
-
-      <div className=" mt-7 h-43.5 rounded-2xl">
+    <article className="group flex w-full max-w-[570px] flex-col overflow-hidden rounded-2xl border border-slate-400 bg-[#0a202c] shadow-lg shadow-black/10 transition-all duration-300 hover:-translate-y-1 hover:border-[#7ed8bf] hover:shadow-[#7ed8bf]/10">
+      <div className="relative aspect-[2.35/1] w-full overflow-hidden border-b border-[#1d3b48] bg-[#132631]">
         <Image
           src={imagem}
           alt={`Imagem do projeto ${titulo}`}
-          width={400}
-          height={400}
-          className="w-full h-full object-cover rounded-md border border-white"
+          fill
+          sizes="(max-width: 768px) 100vw, 570px"
+          className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
         />
       </div>
 
-      <div className="flex justify-center gap-7 mt-5 font-bold">
-        <Link
-          href={repositorio}
-          className="bg-[#66b09b] w-fit p-1 rounded hover:bg-[#538e7d] duration-150 text-center"
-        >
-          Repositório
-          <FontAwesomeIcon icon={faGithub} className="ml-2" />
-        </Link>
-        {visualizar && (
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
+        <h2 className="text-xl font-semibold text-slate-100 sm:text-2xl">
+          {titulo}
+        </h2>
+        <p className="mt-2 min-h-10 text-sm leading-relaxed text-[#a8bcc3]">
+          {texto}
+        </p>
+
+        <div className="mt-4 flex flex-wrap gap-2">
+          {habilidades.map((habilidade) => (
+            <span
+              key={habilidade}
+              className="rounded-md bg-[#123b36] px-3 py-1 text-[11px] font-medium text-[#7ed8bf]"
+            >
+              {habilidade}
+            </span>
+          ))}
+        </div>
+
+        <div className="mt-7 flex flex-wrap gap-2">
           <Link
-            href={visualizar}
-            className="bg-[#66b09b] w-fit p-1 px-2 rounded hover:bg-[#538e7d] duration-150 text-center "
+            href={repositorio}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex h-9 items-center gap-2 rounded-lg border border-[#356273] bg-[#102d3a] px-3 text-xs font-semibold text-slate-200 transition-colors hover:border-[#7ed8bf] hover:text-[#7ed8bf]"
           >
-            Visualizar
-            <FontAwesomeIcon icon={faPlay} className="ml-2" />
+            Repositório
+            <FontAwesomeIcon icon={faGithub} />
           </Link>
-        )}
+
+          <button
+            type="button"
+            disabled
+            aria-label="Pergunte a IA — em breve"
+            title="Assistente de IA em breve"
+            className="inline-flex h-9 cursor-not-allowed items-center gap-2 rounded-lg border border-[#356273] bg-[#102d3a] px-3 text-xs font-semibold text-slate-400 opacity-80"
+          >
+            Pergunte a IA
+            <FontAwesomeIcon icon={faWandMagicSparkles} />
+          </button>
+
+          {visualizar && (
+            <Link
+              href={visualizar}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex h-9 items-center gap-2 rounded-lg bg-[#7ed8bf] px-4 text-xs font-bold text-[#06221f] transition-colors hover:bg-[#a1f1d9]"
+            >
+              Visualizar
+              <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
+            </Link>
+          )}
+        </div>
       </div>
-    </div>
+    </article>
   );
 }

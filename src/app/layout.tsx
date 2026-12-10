@@ -8,6 +8,8 @@ import Sidebar from "./components/sidebar";
 import Footer from "./components/footer";
 
 import ParticlesBackground from "./components/ParticlesBackground";
+import CustomCursor from "./components/CustomCursor";
+import FloatingAssistant from "./components/FloatingAssistant";
 
 import "@fortawesome/fontawesome-svg-core/styles.css";
 import { config } from "@fortawesome/fontawesome-svg-core";
@@ -55,6 +57,9 @@ export default function RootLayout({
           <AosInit />
           {children}
         </main>
+
+        <CustomCursor />
+        <FloatingAssistant />
 
         <div className="relative z-10">
           <Footer />

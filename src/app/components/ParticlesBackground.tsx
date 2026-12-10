@@ -30,7 +30,7 @@ export default function ParticlesBackground() {
       color: { value: "#ffffff6c" },
       links: { enable: true, color: "#8a8a8a37", distance: 150 },
       move: { enable: true, speed: 2 },
-      number: { value: 60 },
+      number: { value: 40 },
       size: { value: { min: 1, max: 4 } },
     },
   };

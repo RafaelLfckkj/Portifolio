@@ -13,23 +13,22 @@ interface CardSkillProps {
 
 export default function CardSkill({ titulo, habilidades }: CardSkillProps) {
   return (
-    <div className="bg-[#061825] rounded-2xl p-6 xl:w-70 lg:w-60 h-fit flex flex-col items-center gap-6 md:w-80  w-60 ">
-      <h3 className="text-principal text-xl font-semibold">{titulo}</h3>
+    <article className="group flex min-h-44 w-[290px] max-w-full flex-col rounded-2xl border border-[#1d3b48] bg-[#061825]/90 p-4 shadow-lg shadow-black/10 transition-all duration-300 hover:-translate-y-1 hover:border-[#ffffff] hover:shadow-[#62a894]/10">
+      <h3 className="text-center text-lg font-bold text-[#7ed8bf]">{titulo}</h3>
 
-      <div className="grid grid-cols-4 gap-5">
-        {habilidades.map((skill, index) => (
-          <div key={index} className="relative group flex justify-center">
-            <FontAwesomeIcon
-              icon={skill.icone}
-              className="text-4xl hover:text-[40px] duration-200"
-            />
+      <div className="mt-5 grid grid-cols-4 justify-items-center gap-3">
+        {habilidades.map((skill) => (
+          <div key={skill.nome} className="group/icon relative">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0b2635] text-slate-200 transition-all duration-200 group-hover/icon:bg-[#1d4a4c] group-hover/icon:text-[#7ed8bf]">
+              <FontAwesomeIcon icon={skill.icone} className="text-xl" />
+            </div>
 
-            <span className="absolute top-full mt-2 left-1/2 -translate-x-1/2 whitespace-nowrap text-xs text-white bg-[#1b2c3d] px-2 py-1 rounded-md opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none z-10">
+            <span className="pointer-events-none absolute left-1/2 top-full z-20 mt-2 -translate-x-1/2 whitespace-nowrap rounded-md bg-[#071c2a] px-2.5 py-1.5 text-[11px] font-medium text-white opacity-0 shadow-lg ring-1 ring-white/10 transition-opacity duration-200 group-hover/icon:opacity-100">
               {skill.nome}
             </span>
           </div>
         ))}
       </div>
-    </div>
+    </article>
   );
 }

@@ -5,6 +5,40 @@
   --foreground: #171717;
 }
 
+html {
+  scroll-behavior: smooth;
+  scrollbar-color: #7ed8bf #061825;
+  scrollbar-width: thin;
+}
+
+::selection {
+  background: #7ed8bf;
+  color: #06221f;
+}
+
+::-moz-selection {
+  background: #7ed8bf;
+  color: #06221f;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #061825;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #4c9f86;
+  border: 2px solid #061825;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #7ed8bf;
+}
+
 
 
 @theme inline {
@@ -28,7 +62,7 @@
    background: linear-gradient(
     to bottom,
     var(--background) 0%,
-    #2dd4bf 100%
+    #1c8879 100%
   );
 
 }
