@@ -22,13 +22,24 @@ import {
   faDocker,
   faOpenai,
   faClaude,
+  faAws,
+  faNotion,
 } from "@fortawesome/free-brands-svg-icons";
 
 
 
-import { SiNextdotjs } from "react-icons/si";
+import { SiGithubcopilot, SiNextdotjs } from "react-icons/si";
+import dynamic from "next/dynamic";
 
-import { GitHubCalendar } from "react-github-calendar";
+const GitHubCalendar = dynamic(
+  () => import("react-github-calendar").then((module) => module.GitHubCalendar),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="h-24 w-80 animate-pulse rounded-xl bg-[#061825]" />
+    ),
+  }
+);
 
 import CardSkill from "../components/cardSkill";
 import CardSkillEx from "../components/cardSkillEx";
@@ -117,8 +128,8 @@ export default function Sobre() {
               { icone: faNodeJs, nome: "Node.js" },
               { icone: faDatabase, nome: "SQL, MySql" },
               { icone: faPostgresql, nome: "Postgresql" },
-              {icone: faDocker, nome: "Docker"}
-              
+              {icone: faDocker, nome: "Docker"},
+              {icone: faAws, nome: "AWS"},
             ]}
           />
           <CardSkill
@@ -134,7 +145,8 @@ export default function Sobre() {
               { icone: faOpera, nome: "Opera" },
               { icone: faOpenai, nome: "ChatGPT, Codex" },
               { icone: faClaude, nome: "Claude" },
-              // { icone: faCopilot, nome: "Copilot" },
+              { icone: SiGithubcopilot, nome: "Copilot", tipo: "ri" },
+              { icone: faNotion, nome: "Notion" },
             
             ]}
           />
@@ -149,50 +161,55 @@ export default function Sobre() {
             <CardCertificados
               titulo="Udemy"
               habilidades="Java POO COMPLETO do zero"
+              certificadoUrl="/Certificados/CursoJava.pdf"
             />
             <CardCertificados 
               titulo="Udemy" 
               habilidades="Banco de Dados SQL" 
-            />
-            <CardCertificados
-              titulo="Santander Academy"
-              habilidades="BootCamp - 1° Semestre"
+              certificadoUrl="/Certificados/CursoDeSQLUdemy.pdf"
             />
             <CardCertificados
               titulo="Udemy"
               habilidades="Next.js COMPLETO do zero"
+              certificadoUrl="/Certificados/CursoDeNextJS.pdf"
             />
             <CardCertificados
               titulo="Udemey"
               habilidades="Angular 19 COMPLETO"
             />
             <CardCertificados
-              titulo="Udemy"
-              habilidades="HTML, CSS, JavaScript"
-            />
-            <CardCertificados
               titulo="Rocketseat"
               habilidades="MiniCurso de Java"
+              certificadoUrl="/Certificados/Certificado_MinicursoDeJava.pdf"
             />
             <CardCertificados
               titulo="Rocketseat"
               habilidades="Next.js App Router e Testes"
+              certificadoUrl="/Certificados/Certificado_Next.jsAppRouterETestes.pdf"
             />
             <CardCertificados
               titulo="Rocketseat"
               habilidades="Angular Curso Introdutorio"
+              certificadoUrl="/Certificados/Certificado_AngularCursoIntrodutorio.pdf"
             />
             <CardCertificados
               titulo="DIO"
               habilidades="Introdução Engenharia de Prompts"
+              certificadoUrl="/Certificados/IntroducaoPrompt.pdf"
             />
             <CardCertificados
               titulo="DIO"
               habilidades="Fundamentos de IA Moderna"
+              certificadoUrl="/Certificados/FundamentoIAModerna.pdf"
             />
             <CardCertificados
               titulo="DIO - Itaú"
               habilidades="Bootcamp Java - em andamento"
+            />
+            <CardCertificados
+              titulo="Udemy"
+              habilidades="Java na prática no IntelliJ IDEA"
+              certificadoUrl="/Certificados/JavaIntelliJ.pdf"
             />
           </div>
         </div>
@@ -216,7 +233,7 @@ export default function Sobre() {
               titulo="Bacharelado em Ciência da Computação"
               instituicao="UNASP — São Paulo"
               periodo="01/2026 – 12/2029"
-              status="Cursando · 2º Semestre"
+              status="Cursando · 3º Semestre"
               concluido
             />
             <CardCarreira

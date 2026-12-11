@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faMagnifyingGlass } from "@fortawesome/free-solid-svg-icons";
 import CardProjeto from "../components/cardProjeto";
+import { time } from "console";
 
 const categorias = ["Todos", "Front-End", "Back-End", "Full-Stack", "Mobile", "IA"];
 
@@ -11,11 +12,11 @@ const projetos = [
   {
     titulo: "Portfólio",
     texto: "Portfólio pessoal para apresentar meus projetos e habilidades.",
-    habilidades: ["Next.js", "TailwindCSS", "TypeScript", "Front-End"],
+    habilidades: ["Next.js", "TailwindCSS", "TypeScript", "Front-End", "IA"],
     repositorio: "https://github.com/RafaelLfckkj/Portifolio",
     visualizar: "https://rafaellfcportifolio.vercel.app",
     imagem: "/Projetos/ProjetoPortifolioPrint.png",
-    categoriaFiltro: "Front-End",
+    categoriaFiltro: ["Front-End", "IA"],
   },
   {
     titulo: "MemoryBotApp",
@@ -76,6 +77,14 @@ const projetos = [
     imagem: "/Projetos/ListaTarefaPrint.png",
     categoriaFiltro: "Full-Stack",
   },
+  {
+    titulo: "Xadrez em Java",
+    texto: "Jogo de xadrez desenvolvido em Java com interface gráfica.",
+    habilidades: ["Java", "Swing", "AWT","Back-End"],
+    repositorio: "https://github.com/RafaelLfckkj/Chess",
+    imagem: "/Projetos/XadrezJavaPrint.png",
+    categoriaFiltro: "Back-End",
+  },
 ];
 
 export default function Projetos() {
@@ -85,8 +94,11 @@ export default function Projetos() {
   const projetosVisiveis = useMemo(
     () =>
       projetos.filter((projeto) => {
+        const categoriasDoProjeto = Array.isArray(projeto.categoriaFiltro)
+          ? projeto.categoriaFiltro
+          : [projeto.categoriaFiltro];
         const categoriaCorrespondente =
-          categoria === "Todos" || projeto.categoriaFiltro === categoria;
+          categoria === "Todos" || categoriasDoProjeto.includes(categoria);
         const buscaCorrespondente = projeto.titulo
           .toLowerCase()
           .includes(busca.toLowerCase());

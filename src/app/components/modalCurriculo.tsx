@@ -16,7 +16,9 @@ export default function ModalCurriculo({ isOpen, onClose }: ModalCurriculoProps)
   if (!isOpen) return null;
 
   function handleDownload(idioma: "pt" | "en") {
-    const arquivo = idioma === "pt" ? "/curriculo-pt.pdf" : "/curriculo-en.pdf";
+    const arquivo = idioma === "pt"
+      ? "/Curriculos/curriculo-pt.pdf"
+      : "/Curriculos/curriculo-en.pdf";
     const link = document.createElement("a");
 
     link.href = arquivo;

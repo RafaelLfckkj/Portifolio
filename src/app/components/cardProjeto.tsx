@@ -4,9 +4,8 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faGithub } from "@fortawesome/free-brands-svg-icons";
 import {
   faArrowUpRightFromSquare,
-  faPlay,
-  faWandMagicSparkles,
 } from "@fortawesome/free-solid-svg-icons";
+import AIAssistantPopup from "./AIAssistantPopup";
 
 interface CardProjetoProps {
   titulo: string;
@@ -15,7 +14,7 @@ interface CardProjetoProps {
   repositorio: string;
   visualizar?: string;
   imagem: string;
-  categoriaFiltro: string;
+  categoriaFiltro: string | string[];
   filtroAtivo: string;
   buscaAtiva: string;
 }
@@ -31,8 +30,11 @@ export default function CardProjeto({
   filtroAtivo,
   buscaAtiva,
 }: CardProjetoProps) {
+  const categoriasDoProjeto = Array.isArray(categoriaFiltro)
+    ? categoriaFiltro
+    : [categoriaFiltro];
   const combinaCategoria =
-    filtroAtivo === "Todos" || filtroAtivo === categoriaFiltro;
+    filtroAtivo === "Todos" || categoriasDoProjeto.includes(filtroAtivo);
   const combinaBusca = titulo.toLowerCase().includes(buscaAtiva.toLowerCase());
 
   if (!combinaCategoria || !combinaBusca) return null;
@@ -79,16 +81,16 @@ export default function CardProjeto({
             <FontAwesomeIcon icon={faGithub} />
           </Link>
 
-          <button
-            type="button"
-            disabled
-            aria-label="Pergunte a IA — em breve"
-            title="Assistente de IA em breve"
-            className="inline-flex h-9 cursor-not-allowed items-center gap-2 rounded-lg border border-[#356273] bg-[#102d3a] px-3 text-xs font-semibold text-slate-400 opacity-80"
-          >
-            Pergunte a IA
-            <FontAwesomeIcon icon={faWandMagicSparkles} />
-          </button>
+          <AIAssistantPopup
+            variant="card"
+            project={{
+              titulo,
+              texto,
+              habilidades,
+              repositorio,
+              visualizar,
+            }}
+          />
 
           {visualizar && (
             <Link

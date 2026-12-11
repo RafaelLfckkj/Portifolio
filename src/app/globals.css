@@ -39,6 +39,41 @@ html {
   background: #7ed8bf;
 }
 
+@keyframes assistantBackdrop {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes assistantModal {
+  from { opacity: 0; transform: translateY(18px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes assistantContent {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.assistant-backdrop {
+  animation: assistantBackdrop 180ms ease-out both;
+}
+
+.assistant-modal {
+  animation: assistantModal 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.assistant-content-enter {
+  animation: assistantContent 260ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .assistant-backdrop,
+  .assistant-modal,
+  .assistant-content-enter {
+    animation: none;
+  }
+}
+
 
 
 @theme inline {

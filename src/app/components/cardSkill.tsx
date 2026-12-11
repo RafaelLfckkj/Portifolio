@@ -1,9 +1,11 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { IconDefinition } from "@fortawesome/fontawesome-svg-core";
+import { IconType } from "react-icons";
 
 export interface Skill {
-  icone: IconDefinition;
+  icone: IconDefinition | IconType;
   nome: string;
+  tipo?: "fa" | "ri";
 }
 
 interface CardSkillProps {
@@ -20,7 +22,14 @@ export default function CardSkill({ titulo, habilidades }: CardSkillProps) {
         {habilidades.map((skill) => (
           <div key={skill.nome} className="group/icon relative">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0b2635] text-slate-200 transition-all duration-200 group-hover/icon:bg-[#1d4a4c] group-hover/icon:text-[#7ed8bf]">
-              <FontAwesomeIcon icon={skill.icone} className="text-xl" />
+              {skill.tipo === "ri" ? (
+                (() => {
+                  const Icone = skill.icone as IconType;
+                  return <Icone className="text-xl" />;
+                })()
+              ) : (
+                <FontAwesomeIcon icon={skill.icone as IconDefinition} className="text-xl" />
+              )}
             </div>
 
             <span className="pointer-events-none absolute left-1/2 top-full z-20 mt-2 -translate-x-1/2 whitespace-nowrap rounded-md bg-[#071c2a] px-2.5 py-1.5 text-[11px] font-medium text-white opacity-0 shadow-lg ring-1 ring-white/10 transition-opacity duration-200 group-hover/icon:opacity-100">
