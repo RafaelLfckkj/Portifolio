@@ -6,6 +6,7 @@ import {
   faFilePdf,
   faXmark,
 } from "@fortawesome/free-solid-svg-icons";
+import { useLanguage } from "./LanguageContext";
 
 interface ModalCurriculoProps {
   isOpen: boolean;
@@ -13,6 +14,8 @@ interface ModalCurriculoProps {
 }
 
 export default function ModalCurriculo({ isOpen, onClose }: ModalCurriculoProps) {
+  const { t, lang } = useLanguage();
+
   if (!isOpen) return null;
 
   function handleDownload(idioma: "pt" | "en") {
@@ -26,6 +29,11 @@ export default function ModalCurriculo({ isOpen, onClose }: ModalCurriculoProps)
     link.click();
     onClose();
   }
+
+  const opcoes = [
+    { id: "pt" as const, nome: t.modal.ptName, descricao: t.modal.ptDesc },
+    { id: "en" as const, nome: t.modal.enName, descricao: t.modal.enDesc },
+  ];
 
   return (
     <div
@@ -46,7 +54,7 @@ export default function ModalCurriculo({ isOpen, onClose }: ModalCurriculoProps)
         <button
           type="button"
           onClick={onClose}
-          aria-label="Fechar modal"
+          aria-label={t.modal.close}
           className="absolute right-5 top-5 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#356273] text-slate-300 transition-colors hover:border-[#7ed8bf] hover:bg-[#123b45] hover:text-[#7ed8bf]"
         >
           <FontAwesomeIcon icon={faXmark} />
@@ -54,50 +62,38 @@ export default function ModalCurriculo({ isOpen, onClose }: ModalCurriculoProps)
 
         <div className="pr-10">
           <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#7ed8bf]">
-            Documentos
+            {t.modal.eyebrow}
           </p>
           <h2 id="modal-curriculo-title" className="mt-2 text-2xl font-bold text-white">
-            Baixar currículo
+            {t.modal.title}
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-[#a8bcc3]">
-            Escolha o idioma do currículo que deseja baixar.
+            {t.modal.subtitle}
           </p>
         </div>
 
         <div className="mt-7 grid gap-3">
-          <button
-            type="button"
-            onClick={() => handleDownload("pt")}
-            className="group flex cursor-pointer items-center justify-between rounded-2xl border border-[#1d3b48] bg-[#102d3a] px-4 py-4 text-left transition-all duration-300 hover:-translate-y-0.5 hover:border-[#7ed8bf] hover:bg-[#123b45]"
-          >
-            <span className="flex items-center gap-3">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#1d4a4c] text-[#7ed8bf]">
-                <FontAwesomeIcon icon={faFilePdf} />
+          {opcoes.map((opcao) => (
+            <button
+              key={opcao.id}
+              type="button"
+              onClick={() => handleDownload(opcao.id)}
+              className={`group flex cursor-pointer items-center justify-between rounded-2xl border bg-[#102d3a] px-4 py-4 text-left transition-all duration-300 hover:-translate-y-0.5 hover:border-[#7ed8bf] hover:bg-[#123b45] ${
+                lang === opcao.id ? "border-[#7ed8bf]" : "border-[#1d3b48]"
+              }`}
+            >
+              <span className="flex items-center gap-3">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#1d4a4c] text-[#7ed8bf]">
+                  <FontAwesomeIcon icon={faFilePdf} />
+                </span>
+                <span>
+                  <span className="block text-sm font-semibold text-white">{opcao.nome}</span>
+                  <span className="block text-xs text-[#a8bcc3]">{opcao.descricao}</span>
+                </span>
               </span>
-              <span>
-                <span className="block text-sm font-semibold text-white">Português</span>
-                <span className="block text-xs text-[#a8bcc3]">Currículo em português</span>
-              </span>
-            </span>
-            <FontAwesomeIcon icon={faArrowDown} className="text-[#7ed8bf] transition-transform group-hover:translate-y-1" />
-          </button>
-
-          <button
-            type="button"
-            onClick={() => handleDownload("en")}
-            className="group flex cursor-pointer items-center justify-between rounded-2xl border border-[#1d3b48] bg-[#102d3a] px-4 py-4 text-left transition-all duration-300 hover:-translate-y-0.5 hover:border-[#7ed8bf] hover:bg-[#123b45]"
-          >
-            <span className="flex items-center gap-3">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#1d4a4c] text-[#7ed8bf]">
-                <FontAwesomeIcon icon={faFilePdf} />
-              </span>
-              <span>
-                <span className="block text-sm font-semibold text-white">Inglês</span>
-                <span className="block text-xs text-[#a8bcc3]">Currículo em inglês</span>
-              </span>
-            </span>
-            <FontAwesomeIcon icon={faArrowDown} className="text-[#7ed8bf] transition-transform group-hover:translate-y-1" />
-          </button>
+              <FontAwesomeIcon icon={faArrowDown} className="text-[#7ed8bf] transition-transform group-hover:translate-y-1" />
+            </button>
+          ))}
         </div>
       </section>
     </div>

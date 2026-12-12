@@ -14,12 +14,15 @@ import {
   faCode,
   faLanguage,
 } from "@fortawesome/free-solid-svg-icons";
+import { useLanguage } from "./LanguageContext";
 
-const navigationItems = [
-  { label: "Home", href: "/", icon: faHouse },
-  { label: "Sobre Mim", href: "/sobre", icon: faUser },
-  { label: "Projetos", href: "/projetos", icon: faLightbulb },
-  { label: "Contato", href: "/contato", icon: faEnvelope },
+type NavKey = "home" | "about" | "projects" | "contact";
+
+const navigationItems: { key: NavKey; href: string; icon: typeof faHouse }[] = [
+  { key: "home", href: "/", icon: faHouse },
+  { key: "about", href: "/sobre", icon: faUser },
+  { key: "projects", href: "/projetos", icon: faLightbulb },
+  { key: "contact", href: "/contato", icon: faEnvelope },
 ];
 
 function isActivePath(pathname: string, href: string) {
@@ -37,29 +40,31 @@ function Tooltip({ children }: { children: React.ReactNode }) {
 export default function Sidebar() {
   const [menuAberto, setMenuAberto] = useState(false);
   const pathname = usePathname();
+  const { t, lang, toggleLang } = useLanguage();
 
   return (
     <>
       <aside className="fixed left-8 top-1/2 z-30 hidden h-[min(570px,calc(100vh-4rem))] w-16 -translate-y-1/2 flex-col items-center rounded-2xl bg-[#041521] py-6 text-white shadow-2xl shadow-[#7ed8bf]/40 lg:flex">
-        <Link href="/" aria-label="Ir para a página inicial" className="mb-9 text-lg font-bold tracking-tight text-[#7ed8bf] transition-colors hover:text-white">
+        <Link href="/" aria-label={t.sidebar.goHome} className="mb-9 text-lg font-bold tracking-tight text-[#7ed8bf] transition-colors hover:text-white">
           &lt;R/&gt;
         </Link>
 
-        <nav aria-label="Navegação principal" className="flex flex-1 flex-col items-center gap-4">
+        <nav aria-label={t.sidebar.mainNav} className="flex flex-1 flex-col items-center gap-4">
           {navigationItems.map((item) => {
             const active = isActivePath(pathname, item.href);
+            const label = t.sidebar.nav[item.key];
 
             return (
               <div key={item.href} className="group/tooltip relative">
                 <Link
                   href={item.href}
-                  aria-label={item.label}
+                  aria-label={label}
                   aria-current={active ? "page" : undefined}
                   className={`flex h-11 w-11 items-center justify-center rounded-xl transition-all duration-200 ${active ? "bg-[#1d4a4c] text-[#7ed8bf] shadow-[0_0_16px_rgba(126,216,191,0.18)]" : "text-white hover:bg-[#12303b] hover:text-[#7ed8bf]"}`}
                 >
                   <FontAwesomeIcon icon={item.icon} size="lg" />
                 </Link>
-                <Tooltip>{item.label}</Tooltip>
+                <Tooltip>{label}</Tooltip>
               </div>
             );
           })}
@@ -67,35 +72,37 @@ export default function Sidebar() {
 
         <div className="flex flex-col items-center gap-3">
           <div className="group/tooltip relative">
-            <Link href="https://github.com/RafaelLfckkj/Portifolio" target="_blank" rel="noreferrer" aria-label="Código no GitHub" className="flex h-11 w-11 items-center justify-center rounded-xl text-white transition-all duration-200 hover:bg-[#12303b] hover:text-[#7ed8bf]">
+            <Link href="https://github.com/RafaelLfckkj/Portifolio" target="_blank" rel="noreferrer" aria-label={t.sidebar.codeOnGithub} className="flex h-11 w-11 items-center justify-center rounded-xl text-white transition-all duration-200 hover:bg-[#12303b] hover:text-[#7ed8bf]">
               <FontAwesomeIcon icon={faCode} size="lg" />
             </Link>
-            <Tooltip>Código</Tooltip>
+            <Tooltip>{t.sidebar.code}</Tooltip>
           </div>
 
           <div className="group/tooltip relative">
-            <button type="button" disabled aria-label="Trocar idioma — em breve" title="Trocar idioma em breve" className="flex h-11 w-11 cursor-not-allowed items-center justify-center rounded-xl text-white transition-all duration-200 hover:bg-[#12303b] hover:text-[#7ed8bf]">
+            <button type="button" onClick={toggleLang} aria-label={t.sidebar.switchLanguage} className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl text-white transition-all duration-200 hover:bg-[#12303b] hover:text-[#7ed8bf]">
               <FontAwesomeIcon icon={faLanguage} size="lg" />
             </button>
-            <Tooltip>Trocar idioma</Tooltip>
+            <Tooltip>
+              {t.sidebar.switchLanguage} ({lang === "pt" ? "EN" : "PT"})
+            </Tooltip>
           </div>
         </div>
       </aside>
 
       <div className="fixed left-0 top-0 z-40 flex w-full items-center justify-between bg-[#041521]/95 px-5 py-4 text-white backdrop-blur lg:hidden">
-        <button type="button" onClick={() => setMenuAberto(true)} aria-label="Abrir menu" className="cursor-pointer">
+        <button type="button" onClick={() => setMenuAberto(true)} aria-label={t.sidebar.openMenu} className="cursor-pointer">
           <FontAwesomeIcon icon={faBars} size="lg" />
         </button>
         <Link href="/" className="text-lg font-bold tracking-tight text-[#7ed8bf]">&lt;Rafael/&gt;</Link>
       </div>
 
-      {menuAberto && <button type="button" aria-label="Fechar menu" className="fixed inset-0 z-40 cursor-default bg-black/60 lg:hidden" onClick={() => setMenuAberto(false)} />}
+      {menuAberto && <button type="button" aria-label={t.sidebar.closeMenu} className="fixed inset-0 z-40 cursor-default bg-black/60 lg:hidden" onClick={() => setMenuAberto(false)} />}
 
       <aside className={`fixed left-0 top-0 z-50 flex h-full w-64 flex-col bg-[#071c2a] px-6 py-6 text-white shadow-2xl transition-transform duration-300 lg:hidden ${menuAberto ? "translate-x-0" : "-translate-x-full"}`}>
-        <button type="button" onClick={() => setMenuAberto(false)} aria-label="Fechar menu" className="mb-10 self-end cursor-pointer">
+        <button type="button" onClick={() => setMenuAberto(false)} aria-label={t.sidebar.closeMenu} className="mb-10 self-end cursor-pointer">
           <FontAwesomeIcon icon={faXmark} size="lg" />
         </button>
-        <nav aria-label="Navegação mobile">
+        <nav aria-label={t.sidebar.mobileNav}>
           <ul className="grid gap-3">
             {navigationItems.map((item) => {
               const active = isActivePath(pathname, item.href);
@@ -104,7 +111,7 @@ export default function Sidebar() {
                 <li key={item.href}>
                   <Link href={item.href} onClick={() => setMenuAberto(false)} aria-current={active ? "page" : undefined} className={`flex items-center gap-3 rounded-xl px-3 py-3 font-semibold transition-colors ${active ? "bg-[#1d4a4c] text-[#7ed8bf]" : "hover:bg-[#12303b]"}`}>
                     <FontAwesomeIcon icon={item.icon} />
-                    {item.label}
+                    {t.sidebar.nav[item.key]}
                   </Link>
                 </li>
               );
@@ -112,13 +119,13 @@ export default function Sidebar() {
             <li>
               <Link href="https://github.com/RafaelLfckkj/Portifolio" target="_blank" rel="noreferrer" onClick={() => setMenuAberto(false)} className="flex items-center gap-3 rounded-xl px-3 py-3 font-semibold transition-colors hover:bg-[#12303b]">
                 <FontAwesomeIcon icon={faCode} />
-                Código
+                {t.sidebar.code}
               </Link>
             </li>
             <li>
-              <button type="button" disabled className="flex w-full cursor-not-allowed items-center gap-3 rounded-xl px-3 py-3 font-semibold text-white hover:bg-[#12303b]">
+              <button type="button" onClick={toggleLang} className="flex w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-3 font-semibold text-white transition-colors hover:bg-[#12303b]">
                 <FontAwesomeIcon icon={faLanguage} />
-                Idioma
+                {t.sidebar.language}: {lang.toUpperCase()}
               </button>
             </li>
           </ul>

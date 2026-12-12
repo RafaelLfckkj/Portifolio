@@ -26,8 +26,6 @@ import {
   faNotion,
 } from "@fortawesome/free-brands-svg-icons";
 
-
-
 import { SiGithubcopilot, SiNextdotjs } from "react-icons/si";
 import dynamic from "next/dynamic";
 
@@ -47,8 +45,139 @@ import { faDatabase, faTerminal } from "@fortawesome/free-solid-svg-icons";
 
 import CardCertificados from "../components/cardCertificados";
 import CardCarreira from "../components/cardCarreira";
+import {
+  Bilingual,
+  rich,
+  same,
+  useLanguage,
+} from "../components/LanguageContext";
+
+// Dados de lista com texto nos dois idiomas
+const certificados: {
+  plataforma: string;
+  nome: Bilingual;
+  url?: string;
+}[] = [
+  {
+    plataforma: "Udemy",
+    nome: { pt: "Java POO COMPLETO do zero", en: "Complete Java OOP from scratch" },
+    url: "/Certificados/CursoJava.pdf",
+  },
+  {
+    plataforma: "Udemy",
+    nome: { pt: "Banco de Dados SQL", en: "SQL Databases" },
+    url: "/Certificados/CursoDeSQLUdemy.pdf",
+  },
+  {
+    plataforma: "Udemy",
+    nome: { pt: "Next.js COMPLETO do zero", en: "Complete Next.js from scratch" },
+    url: "/Certificados/CursoDeNextJS.pdf",
+  },
+  {
+    plataforma: "Udemy",
+    nome: { pt: "Angular 19 COMPLETO", en: "Complete Angular 19" },
+  },
+  {
+    plataforma: "Rocketseat",
+    nome: { pt: "MiniCurso de Java", en: "Java Mini Course" },
+    url: "/Certificados/Certificado_MinicursoDeJava.pdf",
+  },
+  {
+    plataforma: "Rocketseat",
+    nome: {
+      pt: "Next.js App Router e Testes",
+      en: "Next.js App Router and Testing",
+    },
+    url: "/Certificados/Certificado_Next.jsAppRouterETestes.pdf",
+  },
+  {
+    plataforma: "Rocketseat",
+    nome: {
+      pt: "Angular Curso Introdutorio",
+      en: "Angular Introductory Course",
+    },
+    url: "/Certificados/Certificado_AngularCursoIntrodutorio.pdf",
+  },
+  {
+    plataforma: "DIO",
+    nome: {
+      pt: "Introdução Engenharia de Prompts",
+      en: "Introduction to Prompt Engineering",
+    },
+    url: "/Certificados/IntroducaoPrompt.pdf",
+  },
+  {
+    plataforma: "DIO",
+    nome: { pt: "Fundamentos de IA Moderna", en: "Modern AI Fundamentals" },
+    url: "/Certificados/FundamentoIAModerna.pdf",
+  },
+  {
+    plataforma: "DIO - Itaú",
+    nome: {
+      pt: "Bootcamp Java - em andamento",
+      en: "Java Bootcamp - in progress",
+    },
+  },
+  {
+    plataforma: "Udemy",
+    nome: {
+      pt: "Java na prática no IntelliJ IDEA",
+      en: "Hands-on Java with IntelliJ IDEA",
+    },
+    url: "/Certificados/JavaIntelliJ.pdf",
+  },
+];
+
+const carreira: {
+  categoria: Bilingual;
+  titulo: Bilingual;
+  instituicao: Bilingual;
+  periodo?: string;
+  status: Bilingual;
+  concluido?: boolean;
+}[] = [
+  {
+    categoria: { pt: "Acadêmica", en: "Academic" },
+    titulo: {
+      pt: "Ensino Médio + Técnico em Informática",
+      en: "High School + IT Technician Diploma",
+    },
+    instituicao: same("UNASP — São Paulo"),
+    periodo: "01/2023 – 12/2025",
+    status: {
+      pt: "Concluído · TCC premiado",
+      en: "Completed · Award-winning capstone project",
+    },
+    concluido: true,
+  },
+  {
+    categoria: { pt: "Acadêmica", en: "Academic" },
+    titulo: {
+      pt: "Bacharelado em Ciência da Computação",
+      en: "Bachelor's in Computer Science",
+    },
+    instituicao: same("UNASP — São Paulo"),
+    periodo: "01/2026 – 12/2029",
+    status: {
+      pt: "Cursando · 3º Semestre",
+      en: "In progress · 3rd Semester",
+    },
+    concluido: true,
+  },
+  {
+    categoria: { pt: "Experiência", en: "Experience" },
+    titulo: { pt: "Experiência profissional", en: "Professional experience" },
+    instituicao: {
+      pt: "Em busca da primeira oportunidade",
+      en: "Looking for my first opportunity",
+    },
+    status: same(""),
+  },
+];
 
 export default function Sobre() {
+  const { t, lang } = useLanguage();
+
   return (
     <div className="flex flex-col justify-center items-center gap-10 mt-20 mb-20 w-full">
       {/* ------------------ */}
@@ -58,45 +187,24 @@ export default function Sobre() {
         {/* titulos */}
         <div className="w-full sm:w-100 xl:m-0 lg:ml-22">
           <h1 className="text-5xl mb-6 text-principal font-bold sm:w-150">
-            Quem sou eu?
+            {t.about.whoAmI}
           </h1>
 
           <h2 className="text-2xl leading-tight sm:mb-0 mb-5 sm:mx-0 mx-5 font-semibold">
-            Técnico em T.I
-            <span className="text-principal"> Graduando</span> em Ciencia da
-            Computação e{" "}
-            <span className="text-principal"> Apaixonado por Tecnologia</span>
+            {rich(t.about.headline)}
           </h2>
         </div>
 
         {/* textos */}
         <div>
           <p className="xl:w-125 sm:text-sm text-[10px] text-center leading-relaxed sm:text-justify lg:w-90 md:w-80 mx-5 sm:mx-0">
-            Tenho 18 anos, sou estudante de Ciência da Computação{" "}
-            <span className="text-principal">(3/8)</span> e formado em TI pelo{" "}
-            <span className="text-principal">UNASP</span>. Estou me
-            especializando em Java, Spring Boot, Next.js, TypeScript e SQL, com o objetivo de
-            atuar como desenvolvedor {" "}
-              <span className="text-principal">Full-Stack </span>
-              com interesse crescente em Cloud Computing.
+            {rich(t.about.bio1)}
             <br />
             <br />
-            <span className="text-principal">Sou apaixonado</span> por
-            tecnologia, animes e jogos, e estou sempre buscando expandir meus
-            horizontes estudo{" "}
-            <span className="text-principal">inglês e espanhol</span> para me
-            preparar para oportunidades{" "}
-            <span className="text-principal">globais</span>, e estou aberto a
-            oportunidades
-            <span className="text-principal"> internacionais.</span> <br />{" "}
+            {rich(t.about.bio2)}
             <br />
-            Também atuo como <span className="text-principal">
-              voluntário
-            </span>{" "}
-            na área de <span className="text-principal">mídia</span> da minha
-            igreja, onde desenvolvo proatividade, trabalho em equipe e{" "}
-            <span className="text-principal">responsabilidade</span> no dia a
-            dia.
+            <br />
+            {rich(t.about.bio3)}
           </p>
         </div>
       </div>
@@ -104,7 +212,7 @@ export default function Sobre() {
       {/* ------------------ */}
 
       <div className="mt-10 w-full flex flex-col items-center ">
-        <h1 className="text-center text-3xl font-bold">Habilidades</h1>
+        <h1 className="text-center text-3xl font-bold">{t.about.skills}</h1>
 
         <div className="mx-auto mt-10 grid w-fit max-w-full grid-cols-1 justify-items-center gap-5 px-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
           <CardSkillEx
@@ -128,12 +236,12 @@ export default function Sobre() {
               { icone: faNodeJs, nome: "Node.js" },
               { icone: faDatabase, nome: "SQL, MySql" },
               { icone: faPostgresql, nome: "Postgresql" },
-              {icone: faDocker, nome: "Docker"},
-              {icone: faAws, nome: "AWS"},
+              { icone: faDocker, nome: "Docker" },
+              { icone: faAws, nome: "AWS" },
             ]}
           />
           <CardSkill
-            titulo="Outros"
+            titulo={t.about.others}
             habilidades={[
               { icone: faGitAlt, nome: "Git" },
               { icone: faGithub, nome: "GitHub" },
@@ -147,108 +255,50 @@ export default function Sobre() {
               { icone: faClaude, nome: "Claude" },
               { icone: SiGithubcopilot, nome: "Copilot", tipo: "ri" },
               { icone: faNotion, nome: "Notion" },
-            
             ]}
           />
         </div>
 
         <div className="mt-10 bg-[#061825] rounded-2xl w-[90%] sm:w-fit mx-auto p-6 lg:p-10 md:p-4 justify-center items-center flex flex-col border ">
           <h1 className="text-center text-3xl font-bold text-white mb-5">
-            Certificados
+            {t.about.certificates}
           </h1>
 
           <div className="grid sm:grid-cols-3 justify-center items-center lg:gap-4 xl:gap-4 md:gap-2 gap-2 justify-items-center">
-            <CardCertificados
-              titulo="Udemy"
-              habilidades="Java POO COMPLETO do zero"
-              certificadoUrl="/Certificados/CursoJava.pdf"
-            />
-            <CardCertificados 
-              titulo="Udemy" 
-              habilidades="Banco de Dados SQL" 
-              certificadoUrl="/Certificados/CursoDeSQLUdemy.pdf"
-            />
-            <CardCertificados
-              titulo="Udemy"
-              habilidades="Next.js COMPLETO do zero"
-              certificadoUrl="/Certificados/CursoDeNextJS.pdf"
-            />
-            <CardCertificados
-              titulo="Udemey"
-              habilidades="Angular 19 COMPLETO"
-            />
-            <CardCertificados
-              titulo="Rocketseat"
-              habilidades="MiniCurso de Java"
-              certificadoUrl="/Certificados/Certificado_MinicursoDeJava.pdf"
-            />
-            <CardCertificados
-              titulo="Rocketseat"
-              habilidades="Next.js App Router e Testes"
-              certificadoUrl="/Certificados/Certificado_Next.jsAppRouterETestes.pdf"
-            />
-            <CardCertificados
-              titulo="Rocketseat"
-              habilidades="Angular Curso Introdutorio"
-              certificadoUrl="/Certificados/Certificado_AngularCursoIntrodutorio.pdf"
-            />
-            <CardCertificados
-              titulo="DIO"
-              habilidades="Introdução Engenharia de Prompts"
-              certificadoUrl="/Certificados/IntroducaoPrompt.pdf"
-            />
-            <CardCertificados
-              titulo="DIO"
-              habilidades="Fundamentos de IA Moderna"
-              certificadoUrl="/Certificados/FundamentoIAModerna.pdf"
-            />
-            <CardCertificados
-              titulo="DIO - Itaú"
-              habilidades="Bootcamp Java - em andamento"
-            />
-            <CardCertificados
-              titulo="Udemy"
-              habilidades="Java na prática no IntelliJ IDEA"
-              certificadoUrl="/Certificados/JavaIntelliJ.pdf"
-            />
+            {certificados.map((c) => (
+              <CardCertificados
+                key={c.nome.pt}
+                titulo={c.plataforma}
+                habilidades={c.nome[lang]}
+                certificadoUrl={c.url}
+              />
+            ))}
           </div>
         </div>
 
         <section className="mt-20 w-[90%] max-w-5xl">
           <h2 className="mb-10 text-center text-3xl font-bold text-white sm:text-4xl">
-            Carreira
+            {t.about.career}
           </h2>
 
-          <div className="relative ml-5 space-y-4 border-l border-[#356273] pl-7 sm:ml-8 sm:pl-7" >
-            <CardCarreira
-              categoria="Acadêmica"
-              titulo="Ensino Médio + Técnico em Informática"
-              instituicao="UNASP — São Paulo"
-              periodo="01/2023 – 12/2025"
-              status="Concluído · TCC premiado"
-              concluido
-            />
-            <CardCarreira
-              categoria="Acadêmica"
-              titulo="Bacharelado em Ciência da Computação"
-              instituicao="UNASP — São Paulo"
-              periodo="01/2026 – 12/2029"
-              status="Cursando · 3º Semestre"
-              concluido
-            />
-            <CardCarreira
-              categoria="Experiência"
-              titulo="Experiência profissional"
-              instituicao="Em busca da primeira oportunidade"
-              status=""
-            />
+          <div className="relative ml-5 space-y-4 border-l border-[#356273] pl-7 sm:ml-8 sm:pl-7">
+            {carreira.map((c) => (
+              <CardCarreira
+                key={c.titulo.pt}
+                categoria={c.categoria[lang]}
+                titulo={c.titulo[lang]}
+                instituicao={c.instituicao[lang]}
+                periodo={c.periodo}
+                status={c.status[lang]}
+                concluido={c.concluido}
+              />
+            ))}
           </div>
         </section>
 
         <div className="mt-25 w-full">
           <h1 className="text-center font-extrabold text-4xl sm:text-5xl lg:text-4xl px-4">
-            Minhas
-            <span className="text-principal"> Contribuições</span>
+            {rich(t.about.contributions)}
           </h1>
         </div>
         <div className="scale-35 w-fit sm:scale-80 lg:scale-90 xl:scale-100">

@@ -10,6 +10,7 @@ import Footer from "./components/footer";
 import ParticlesBackground from "./components/ParticlesBackground";
 import CustomCursor from "./components/CustomCursor";
 import FloatingAssistant from "./components/FloatingAssistant";
+import { LanguageProvider } from "./components/LanguageContext";
 
 import "@fortawesome/fontawesome-svg-core/styles.css";
 import { config } from "@fortawesome/fontawesome-svg-core";
@@ -48,22 +49,26 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} ${inter.className} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col text-shadow-lg text-white">
-        <div className="fixed inset-0 -z-10 bg-gradient-portfolio">
-          <ParticlesBackground />
-        </div>
+        <LanguageProvider>
+          <div className="fixed inset-0 -z-10 bg-gradient-portfolio">
+            <ParticlesBackground />
+          </div>
 
-        <main className="relative z-10 flex-1">
-          <Sidebar />
-          <AosInit />
-          {children}
-        </main>
+          
 
-        <CustomCursor />
-        <FloatingAssistant />
+          <main className="relative z-10 flex-1">
+            <Sidebar />
+            <AosInit />
+            {children}
+          </main>
 
-        <div className="relative z-10">
-          <Footer />
-        </div>
+          <CustomCursor />
+          <FloatingAssistant />
+
+          <div className="relative z-10">
+            <Footer />
+          </div>
+        </LanguageProvider>
       </body>
     </html>
   );

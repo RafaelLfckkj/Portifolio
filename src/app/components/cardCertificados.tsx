@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faArrowUpRightFromSquare,
   faDownload,
   faXmark,
 } from "@fortawesome/free-solid-svg-icons";
+import { useLanguage } from "./LanguageContext";
 
 interface CardCertificadosProps {
   titulo: string;
@@ -19,7 +20,9 @@ export default function CardCertificados({
   habilidades,
   certificadoUrl,
 }: CardCertificadosProps) {
+  const { t } = useLanguage();
   const [modalAberto, setModalAberto] = useState(false);
+  const tituloId = useId();
 
   useEffect(() => {
     if (!modalAberto) return;
@@ -50,7 +53,7 @@ export default function CardCertificados({
         <button
           type="button"
           onClick={() => setModalAberto(true)}
-          aria-label={`Ver certificado: ${habilidades}`}
+          aria-label={t.certificate.viewAria.replace("{name}", habilidades)}
           className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-xs text-slate-400 transition-colors hover:bg-[#1d4a4c] hover:text-[#7ed8bf] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7ed8bf]"
         >
           <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
@@ -68,7 +71,7 @@ export default function CardCertificados({
           <section
             role="dialog"
             aria-modal="true"
-            aria-labelledby={`certificado-${habilidades}`}
+            aria-labelledby={tituloId}
             className="flex h-[min(85vh,720px)] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-[#356273] bg-[#061825] shadow-2xl"
           >
             <header className="flex items-center justify-between gap-4 border-b border-[#1d3b48] px-5 py-4">
@@ -77,7 +80,7 @@ export default function CardCertificados({
                   {titulo}
                 </p>
                 <h2
-                  id={`certificado-${habilidades}`}
+                  id={tituloId}
                   className="truncate text-base font-semibold text-white"
                 >
                   {habilidades}
@@ -94,7 +97,7 @@ export default function CardCertificados({
                       className="hidden items-center gap-2 rounded-lg px-3 py-2 text-xs font-semibold text-slate-300 transition-colors hover:bg-[#12303b] hover:text-[#7ed8bf] sm:flex"
                     >
                       <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
-                      Abrir
+                      {t.certificate.open}
                     </a>
                     <a
                       href={certificadoUrl}
@@ -102,14 +105,14 @@ export default function CardCertificados({
                       className="hidden items-center gap-2 rounded-lg px-3 py-2 text-xs font-semibold text-slate-300 transition-colors hover:bg-[#12303b] hover:text-[#7ed8bf] sm:flex"
                     >
                       <FontAwesomeIcon icon={faDownload} />
-                      Baixar
+                      {t.certificate.download}
                     </a>
                   </>
                 )}
                 <button
                   type="button"
                   onClick={() => setModalAberto(false)}
-                  aria-label="Fechar certificado"
+                  aria-label={t.certificate.close}
                   className="flex h-9 w-9 items-center justify-center rounded-lg text-slate-300 transition-colors hover:bg-[#12303b] hover:text-white"
                 >
                   <FontAwesomeIcon icon={faXmark} />
@@ -121,18 +124,17 @@ export default function CardCertificados({
               {certificadoUrl ? (
                 <iframe
                   src={certificadoUrl}
-                  title={`Visualização do certificado ${habilidades}`}
+                  title={t.certificate.previewTitle.replace("{name}", habilidades)}
                   className="h-full w-full rounded-lg border border-[#1d3b48] bg-white"
                 />
               ) : (
                 <div className="flex h-full items-center justify-center rounded-lg border border-dashed border-[#356273] px-6 text-center">
                   <div>
                     <p className="font-semibold text-[#7ed8bf]">
-                      Certificado ainda não anexado
+                      {t.certificate.missingTitle}
                     </p>
                     <p className="mt-2 max-w-md text-sm text-slate-400">
-                      Adicione o PDF em public e passe o caminho pela propriedade
-                      certificadoUrl deste card para exibi-lo aqui.
+                      {t.certificate.missingText}
                     </p>
                   </div>
                 </div>

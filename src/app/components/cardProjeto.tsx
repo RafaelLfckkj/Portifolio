@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -6,6 +8,7 @@ import {
   faArrowUpRightFromSquare,
 } from "@fortawesome/free-solid-svg-icons";
 import AIAssistantPopup from "./AIAssistantPopup";
+import { useLanguage } from "./LanguageContext";
 
 interface CardProjetoProps {
   titulo: string;
@@ -30,6 +33,8 @@ export default function CardProjeto({
   filtroAtivo,
   buscaAtiva,
 }: CardProjetoProps) {
+  const { t } = useLanguage();
+
   const categoriasDoProjeto = Array.isArray(categoriaFiltro)
     ? categoriaFiltro
     : [categoriaFiltro];
@@ -44,7 +49,7 @@ export default function CardProjeto({
       <div className="relative aspect-[2.35/1] w-full overflow-hidden border-b border-[#1d3b48] bg-[#132631]">
         <Image
           src={imagem}
-          alt={`Imagem do projeto ${titulo}`}
+          alt={t.card.projectImageAlt.replace("{title}", titulo)}
           fill
           sizes="(max-width: 768px) 100vw, 570px"
           className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
@@ -77,7 +82,7 @@ export default function CardProjeto({
             rel="noreferrer"
             className="inline-flex h-9 items-center gap-2 rounded-lg border border-[#356273] bg-[#102d3a] px-3 text-xs font-semibold text-slate-200 transition-colors hover:border-[#7ed8bf] hover:text-[#7ed8bf]"
           >
-            Repositório
+            {t.card.repo}
             <FontAwesomeIcon icon={faGithub} />
           </Link>
 
@@ -99,7 +104,7 @@ export default function CardProjeto({
               rel="noreferrer"
               className="inline-flex h-9 items-center gap-2 rounded-lg bg-[#7ed8bf] px-4 text-xs font-bold text-[#06221f] transition-colors hover:bg-[#a1f1d9]"
             >
-              Visualizar
+              {t.card.view}
               <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
             </Link>
           )}
