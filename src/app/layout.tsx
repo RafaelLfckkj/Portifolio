@@ -65,7 +65,7 @@ export default function RootLayout({
           <CustomCursor />
           <FloatingAssistant />
 
-          <div className="relative z-10">
+          <div className="relative z-0">
             <Footer />
           </div>
         </LanguageProvider>
