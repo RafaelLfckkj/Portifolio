@@ -58,7 +58,7 @@ A utilização de uma tecnologia em um projeto não comprova domínio avançado.
 PROJETOS
 
 1. Portfólio pessoal
-Apresenta sua trajetória, habilidades, certificados, currículo e projetos. Utiliza Next.js, TypeScript e Tailwind CSS. A versão em modernização inclui troca entre português e inglês e a interface do assistente de IA, cuja integração ainda está em preparação.
+Apresenta sua trajetória, habilidades, certificados, currículo e projetos. Utiliza Next.js, TypeScript e Tailwind CSS. Inclui navegação em português e inglês e um assistente integrado ao Gemini para responder sobre Rafael e seus projetos, sujeito a limites de uso e disponibilidade.
 Repositório: https://github.com/RafaelLfckkj/Portifolio
 
 2. MemoryBotApp
@@ -95,8 +95,8 @@ Repositório: https://github.com/RafaelLfckkj/Chess
 
 CONTATO
 
-Portfólio: https://rafaellfcportifolio.vercel.app/
-Página de contato: https://rafaellfcportifolio.vercel.app/contato
+Portfólio: https://www.devrafael.com.br
+Página de contato: https://www.devrafael.com.br/contato
 GitHub: https://github.com/RafaelLfckkj
 LinkedIn: https://www.linkedin.com/in/rafaellfckkj/
 `;

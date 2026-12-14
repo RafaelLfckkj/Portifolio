@@ -36,7 +36,7 @@ const GitHubCalendar = dynamic(
     loading: () => (
       <div className="h-24 w-80 animate-pulse rounded-xl bg-[#061825]" />
     ),
-  }
+  },
 );
 
 import CardSkill from "../components/cardSkill";
@@ -60,7 +60,10 @@ const certificados: {
 }[] = [
   {
     plataforma: "Udemy",
-    nome: { pt: "Java POO COMPLETO do zero", en: "Complete Java OOP from scratch" },
+    nome: {
+      pt: "Java POO COMPLETO do zero",
+      en: "Complete Java OOP from scratch",
+    },
     url: "/Certificados/CursoJava.pdf",
   },
   {
@@ -70,12 +73,11 @@ const certificados: {
   },
   {
     plataforma: "Udemy",
-    nome: { pt: "Next.js COMPLETO do zero", en: "Complete Next.js from scratch" },
+    nome: {
+      pt: "Next.js COMPLETO do zero",
+      en: "Complete Next.js from scratch",
+    },
     url: "/Certificados/CursoDeNextJS.pdf",
-  },
-  {
-    plataforma: "Udemy",
-    nome: { pt: "Angular 19 COMPLETO", en: "Complete Angular 19" },
   },
   {
     plataforma: "Rocketseat",
@@ -125,6 +127,22 @@ const certificados: {
       en: "Hands-on Java with IntelliJ IDEA",
     },
     url: "/Certificados/JavaIntelliJ.pdf",
+  },
+  {
+    plataforma: "DIO",
+    nome: {
+      pt: "Collections e outras classes úteis do Java",
+      en: "Collections and other useful Java classes",
+    },
+    url: "/Certificados/CertificadoCollectionJava.pdf",
+  },
+  {
+    plataforma: "Google Cloud - Participação no   Evento",
+    nome: {
+      pt: "Capacita+: Construa com o Gemini",
+      en: "Capacita+: Build with Gemini",
+    },
+    url: "/Certificados/Certificado_CapacitaConstruaComOGemini.pdf",
   },
 ];
 

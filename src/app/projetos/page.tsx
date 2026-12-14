@@ -25,7 +25,7 @@ const projetos = [
     },
     habilidades: ["Next.js", "TailwindCSS", "TypeScript", "Front-End", "IA"],
     repositorio: "https://github.com/RafaelLfckkj/Portifolio",
-    visualizar: "https://rafaellfcportifolio.vercel.app",
+    visualizar: "https://www.devrafael.com.br",
     imagem: "/Projetos/ProjetoPortifolioPrint.png",
     categoriaFiltro: ["Front-End", "IA"],
   },
