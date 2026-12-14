@@ -9,9 +9,9 @@ import { IconDefinition } from "@fortawesome/fontawesome-svg-core"
 
 export default function Botao({texto, icone}: BotaoProps){
     return(
-        <div className="flex bg-[#183153] p-3 w-fit rounded-md cursor-pointer text-lg hover:bg-[#132641] duration-200">
-            <p className="tracking-[4.5px]">{texto}</p>
-            <FontAwesomeIcon icon={icone} className="text-2xl ml-2"/>
+        <div className="inline-flex cursor-pointer items-center gap-3 rounded-xl border border-[#356273] bg-[#102d3a] px-5 py-3 text-sm font-semibold text-slate-100 shadow-lg shadow-black/10 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#7ed8bf] hover:bg-[#123b45] hover:text-[#7ed8bf]">
+            <p>{texto}</p>
+            <FontAwesomeIcon icon={icone} className="text-lg"/>
         </div>
     )
 }
